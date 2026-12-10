@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "sample-ga-002",
+      "exams": ["CS", "DA"],
+      "subjectId": "ga-quant",
+      "topicId": "ga-quant.average",
+      "type": "NAT",
+      "marks": 1,
+      "prompt": "What is the average of 4, 8 and 12?",
+      "answer": { "min": 8, "max": 8 },
+      "explanation": "The sum is 24 and 24 / 3 = 8.",
+      "source": { "type": "manual", "reference": "Sample for testing the bank" }
+    },
+    {
+      "id": "sample-ga-001",
+      "exams": ["CS", "DA"],
+      "subjectId": "ga-quant",
+      "topicId": "ga-quant.percentage",
+      "type": "NAT",
+      "marks": 1,
+      "prompt": "What is 25% of 240?",
+      "answer": { "min": 60, "max": 60 },
+      "explanation": "This reuses an existing id on purpose, so the app must reject this whole file.",
+      "source": { "type": "manual", "reference": "Sample for testing the bank" }
+    }
+  ]
+}

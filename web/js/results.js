@@ -62,7 +62,7 @@ export function renderResults(container, attempt, onNewTest) {
       question.options ? optionList(question, response) : null,
       el('p', {}, el('strong', { textContent: 'Your answer: ' }), answerText(question, response)),
       el('p', {}, el('strong', { textContent: 'Correct answer: ' }), correctText(question)),
-      el('p', {}, el('strong', { textContent: 'Explanation: ' }), question.explanation ?? 'Not supplied.'),
+      el('p', {}, el('strong', { textContent: 'Explanation: ' }), question.explanation || 'Not supplied.'),
       question.shortcut ? el('p', {}, el('strong', { textContent: 'Shorter method: ' }), question.shortcut) : null);
   });
 

@@ -6,6 +6,7 @@ import { clearAttempt, isAttemptKey, loadAttempt, saveAttempt } from './storage.
 import { $, el, richText } from './dom.js';
 import { setupCalculator } from './calculator-ui.js';
 import { renderResults } from './results.js';
+import { refreshBank } from './bank-ui.js';
 
 const LEGEND = [
   ['not-visited', 'Not Visited'],
@@ -53,6 +54,7 @@ function showSetup() {
   $('duration').value = defaultDurationMinutes(marks);
   $('start-btn').disabled = !demoQuestions.length;
   show('setup');
+  refreshBank();
 }
 
 function start() {
@@ -252,6 +254,7 @@ async function loadDemo() {
 $('legend').append(...LEGEND.map(([key, label]) => el('li', {},
   el('span', { className: `dot ${key}`, 'aria-hidden': 'true' }), label)));
 $('start-btn').addEventListener('click', start);
+$('bank-reload').addEventListener('click', refreshBank);
 $('prev-btn').addEventListener('click', () => move(attempt.current - 1));
 $('next-btn').addEventListener('click', () => {
   // Answers are saved as they are chosen. On the last question, show the palette.

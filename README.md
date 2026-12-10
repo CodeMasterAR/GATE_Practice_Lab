@@ -25,10 +25,21 @@ server in the background, run `termux-wake-lock` first.
 The running test is saved in that browser at that address, so keep the same
 browser and port until you submit. Private mode will not keep it.
 
+## Question bank
+
+Put JSON batches in `test_app/database/bank/`, then tap **Reload bank**.
+Format: `docs/QUESTION_FORMAT.md`. A database patch is applied from `database/`:
+
+```
+cd /storage/emulated/0/Download/test_app/database &&
+git apply --check ../patches/NAME.patch &&
+git apply ../patches/NAME.patch
+```
+
 ## Check
 
-- `python -m unittest discover -s tests` (server, catalog, demo data)
-- http://127.0.0.1:8000/selftest.html (scoring, timer rules, calculator)
+- `python -m unittest discover -s tests` (server, bank files, catalog, demo data)
+- http://127.0.0.1:8000/selftest.html (scoring, timer rules, bank rules, calculator)
 
 ## Layout
 
@@ -39,6 +50,9 @@ browser and port until you submit. Private mode will not keep it.
 | `web/js/calculator.js` | calculator evaluator |
 | `web/js/app.js` | screens and controls |
 | `web/js/storage.js` | where the running attempt is saved |
+| `web/js/bank.js` | bank checking, duplicates, counts (shared with Android) |
+| `web/js/bank-source.js`, `bank-ui.js` | reading and showing the bank |
+| `docs/QUESTION_FORMAT.md` | question bank format |
 | `web/data/demo-questions.json` | six demo questions |
 | `catalog/topics.json` | subjects, topics, stable IDs, exam mapping |
 | `APP_SPEC.md`, `NEXT.md` | what to build, where we are |

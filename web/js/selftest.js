@@ -5,6 +5,7 @@ import {
   validateQuestion,
 } from './engine.js';
 import { evaluate, formatResult } from './calculator.js';
+import { countBank, loadBank } from './bank.js';
 
 const mcq = (marks) => ({
   id: `mcq${marks}`, type: 'MCQ', marks, prompt: 'p', answer: 'B',
@@ -31,7 +32,54 @@ function throws(fn) {
 
 const fresh = () => createAttempt({ questions: [mcq(1), msq, nat], durationMinutes: 10, now: 1000 });
 
+const catalog = {
+  subjects: [
+    { id: 's', name: 'S', exams: ['CS'], topics: [{ id: 's.t', name: 'T' }] },
+    { id: 'g', name: 'G', group: 'General Aptitude', exams: ['CS', 'DA'], topics: [{ id: 'g.t', name: 'T' }] },
+    { id: 'empty', name: 'E', exams: ['CS'], topics: [] },
+  ],
+};
+const banked = (extra) => ({
+  ...mcq(1), exams: ['CS'], subjectId: 's', topicId: 's.t', explanation: '',
+  source: { type: 'manual' }, ...extra,
+});
+const batch = (name, ...questions) => ({ name, text: JSON.stringify({ schemaVersion: 1, questions }) });
+const load = (...batches) => loadBank(batches, catalog);
+
 const TESTS = {
+  'Bank: counts, with General Aptitude shared and counted once': () => {
+    const ga = banked({ id: 'ga', prompt: 'other', subjectId: 'g', topicId: 'g.t', difficulty: 'easy' });
+    const c = countBank(load(batch('a.json', banked(), ga)).questions);
+    equal([c.total, c.byExam, c.byDifficulty.easy, c.byDifficulty.unrated, c.byTopic['g.t']],
+      [2, { CS: 2, DA: 1 }, 1, 1, 1]);
+  },
+  'Bank: repeats are stored once': () => {
+    const reordered = banked({ id: 'copy', prompt: ' p ', answer: 'A', options: [{ id: 'A', text: 'b' }, { id: 'B', text: 'a' }] });
+    const r = load(batch('a.json', banked()), batch('b.json', banked(), reordered));
+    equal([r.questions.length, r.reports[1].added, r.reports[1].duplicates.length, r.reports[1].errors], [1, 0, 2, []]);
+  },
+  'Bank: a conflicting batch adds nothing and keeps older data': () => {
+    const fresh2 = banked({ id: 'new', prompt: 'new one' });
+    for (const clash of [banked({ prompt: 'changed' }), banked({ id: 'x', answer: 'A' })]) {
+      const r = load(batch('b.json', fresh2, clash), batch('a.json', banked()));
+      equal([r.questions.map((q) => q.id), r.reports[1].added, r.reports[1].errors.length], [['mcq1'], 0, 1]);
+    }
+  },
+  'Bank: bad files and fields are reported': () => {
+    const bad = [
+      banked({ topicId: 'nope' }), banked({ exams: ['DA'] }), banked({ subjectId: 'empty' }),
+      banked({ source: { type: 'demo' } }), banked({ difficulty: 'x' }), banked({ options: [null, null] }),
+      banked({ diagram: 'diagrams/missing.png' }), banked({ answer: 'Z' }), null,
+    ];
+    for (const q of bad) equal(load(batch('a.json', q)).reports[0].errors.length, 1);
+    equal(load({ name: 'a.json', text: '{oops' }).reports[0].errors.length, 1);
+    equal(load({ name: 'a.json', text: '{"schemaVersion":2}' }).reports[0].errors.length, 1);
+  },
+  'Bank: code indentation makes questions different': () => {
+    const one = banked({ id: 'i1', prompt: 'Run:\n```\nif x:\n    a()\n    b()\n```' });
+    const two = banked({ id: 'i2', prompt: 'Run:\n```\nif x:\n    a()\nb()\n```' });
+    equal(load(batch('a.json', one, two)).questions.length, 2);
+  },
   'MCQ: full marks, one-third penalty, zero if blank': () => {
     equal(scoreQuestion(mcq(1), 'B').thirds, 3);
     equal(scoreQuestion(mcq(1), 'A').thirds, -1);

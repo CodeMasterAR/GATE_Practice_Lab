@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "sample-ds-001",
+      "exams": ["CS"],
+      "subjectId": "ds",
+      "topicId": "ds.stack-queue",
+      "type": "MCQ",
+      "marks": 1,
+      "difficulty": "easy",
+      "prompt": "An empty stack receives push(1), push(2), pop(), push(3), pop(). What does the second pop() return?",
+      "options": [
+        { "id": "A", "text": "1" },
+        { "id": "B", "text": "2" },
+        { "id": "C", "text": "3" },
+        { "id": "D", "text": "Nothing, because the stack is empty" }
+      ],
+      "answer": "C",
+      "explanation": "The first pop removes 2. Then 3 is pushed on top of 1, so the second pop returns 3.",
+      "source": { "type": "manual", "reference": "Sample for testing the bank" }
+    },
+    {
+      "id": "sample-py-001",
+      "exams": ["DA"],
+      "subjectId": "python",
+      "topicId": "python.types-operators",
+      "type": "NAT",
+      "marks": 1,
+      "difficulty": "medium",
+      "prompt": "What is the value of the Python expression 7 // 2 + 7 % 2?",
+      "answer": { "min": 4, "max": 4 },
+      "explanation": "7 // 2 is 3 and 7 % 2 is 1, so the sum is 4.",
+      "source": { "type": "manual", "reference": "Sample for testing the bank" }
+    },
+    {
+      "id": "sample-ga-001",
+      "exams": ["CS", "DA"],
+      "subjectId": "ga-quant",
+      "topicId": "ga-quant.percentage",
+      "type": "NAT",
+      "marks": 1,
+      "prompt": "What is 15% of 240?",
+      "answer": { "min": 36, "max": 36 },
+      "explanation": "10% is 24 and 5% is 12, so 15% is 36.",
+      "source": { "type": "manual", "reference": "Sample for testing the bank" }
+    }
+  ]
+}

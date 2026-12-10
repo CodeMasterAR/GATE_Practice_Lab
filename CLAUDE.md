@@ -3,8 +3,9 @@
 GATE Practice Lab: personal GATE CS/DA practice web app (Termux) and later an
 Android APK. Read APP_SPEC.md and NEXT.md if shared.
 
-- I work on my phone. You see only what I attach or paste. Ask for the smallest
-  files or excerpts needed so a patch applies cleanly.
+- I work on my phone. Public repo, branch main:
+  https://github.com/CodeMasterAR/GATE_Practice_Lab
+  Read it if you can and say which files you opened; otherwise ask for them.
 - Root `/storage/emulated/0/Download/test_app/`: `source/` (code, Git),
   `database/` (private data, no Git), `patches/`.
 - Deliver one `.patch` (unified diff, paths relative to `source/`; database

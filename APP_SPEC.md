@@ -33,6 +33,8 @@ to `database/`. The APK may use its own storage and the Android file picker.
 
 ## Phase 2: filters, offline questions, performance
 
+Progress: 2a (bank format, loading, counts) done. 2b and 2c to do.
+
 Setup and bank
 - Exam filter All/CS/DA. Subject and topic multi-select with All. Subjects follow
   the exam; topics follow subjects. Show the parent subject for repeated names.
@@ -85,13 +87,12 @@ Practice-book imports
 - On-phone checklist: install, offline test, early submit, expiry, history,
   JSON import, backup and restore.
 
-## Question format (draft; finalised and documented in Phase 2)
+## Question format (version 1)
 
-Top level: `schemaVersion` (1), `questions`. Each question: `id`, `exams`,
-`subjectId`, `topicId`, `type` (MCQ|MSQ|NAT), `marks`, `prompt`, `options`
-(`id`, `text`; not for NAT), `answer` (option id | list of ids | `{min, max}`),
-`explanation`, optional `shortcut`, `source` (`type`, ...), optional
-`difficulty`, optional `diagram`. Prompts may contain ``` code blocks.
+Documented in `docs/QUESTION_FORMAT.md`. Batches live in `database/bank/`,
+diagrams in `database/diagrams/`; test history will use `database/history/`.
+Checking and counting are in `web/js/bank.js` so Android can reuse them; the
+server only hands over the raw files.
 
 ## Catalog mappings the owner should confirm
 

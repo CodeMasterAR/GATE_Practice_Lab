@@ -1,6 +1,7 @@
 """Server, catalog and demo data checks. Run: python -m unittest discover -s tests"""
 import json
 import sys
+import tempfile
 import threading
 import unittest
 import urllib.error
@@ -20,7 +21,10 @@ def load(path):
 class ServerTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.server = server.make_server(0)  # any free port
+        # A throwaway database, so the tests never read your private one.
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.database = Path(cls.temp.name) / "database"
+        cls.server = server.make_server(0, cls.database)  # any free port
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
         cls.base = f"http://127.0.0.1:{cls.server.server_address[1]}"
         cls.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -29,6 +33,36 @@ class ServerTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.server.shutdown()
         cls.server.server_close()
+        cls.temp.cleanup()
+
+    def get_json(self, path):
+        with self.opener.open(self.base + path) as response:
+            return json.load(response)
+
+    def test_reads_bank_files(self):
+        self.assertFalse(self.get_json("/api/bank")["exists"])
+        (self.database / "bank").mkdir(parents=True)
+        (self.database / "diagrams").mkdir()
+        (self.database / "bank" / "b.json").write_text("{}", encoding="utf-8")
+        (self.database / "bank" / "a.json").write_bytes(b"\xff\xfe broken")
+        (self.database / "bank" / "notes.txt").write_text("x")
+        (self.database / "stray.json").write_text("{}")
+        (self.database / "diagrams" / "one.png").write_bytes(b"x")
+        bank = self.get_json("/api/bank")
+        self.assertEqual([b["name"] for b in bank["batches"]], ["a.json", "b.json"])
+        self.assertIn("error", bank["batches"][0])
+        self.assertEqual(bank["batches"][1]["text"], "{}")
+        self.assertEqual(bank["ignored"], ["stray.json", "bank/notes.txt"])
+        self.assertEqual(bank["diagrams"], ["diagrams/one.png"])
+
+    def test_serves_catalog(self):
+        self.assertEqual(len(self.get_json("/catalog/topics.json")["subjects"]), 22)
+
+    def test_rejects_other_host_names(self):
+        request = urllib.request.Request(self.base + "/api/bank", headers={"Host": "example.com"})
+        with self.assertRaises(urllib.error.HTTPError) as caught:
+            self.opener.open(request)
+        self.assertEqual(caught.exception.code, 403)
 
     def test_binds_to_this_device_only(self):
         self.assertEqual(self.server.server_address[0], "127.0.0.1")
