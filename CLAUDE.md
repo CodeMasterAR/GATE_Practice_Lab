@@ -1,0 +1,18 @@
+# Notes for Claude (paste into a fresh chat)
+
+GATE Practice Lab: personal GATE CS/DA practice web app (Termux) and later an
+Android APK. Read APP_SPEC.md and NEXT.md if shared.
+
+- I work on my phone. You see only what I attach or paste. Ask for the smallest
+  files or excerpts needed so a patch applies cleanly.
+- Root `/storage/emulated/0/Download/test_app/`: `source/` (code, Git),
+  `database/` (private data, no Git), `patches/`.
+- Deliver one `.patch` (unified diff, paths relative to `source/`; database
+  patches relative to `database/`), plus `git apply --check`, apply, run and
+  verify commands with the folder for each.
+- Update NEXT.md. Keep README.md usable and this file short.
+- Say which checks you ran and which I must run. One small step, then wait.
+- Stack: Python standard library server on 127.0.0.1, plain JS modules, no build
+  step. Rules stay in `web/js/engine.js` (no DOM) for reuse on Android.
+- Keep subject/topic IDs and exact display names (including spellings).
+- Render question text as text, never as HTML.

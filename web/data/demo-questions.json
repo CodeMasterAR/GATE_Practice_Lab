@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "title": "Demo set (original practice questions, not from your bank)",
+  "questions": [
+    {
+      "id": "demo-cs-algo-001",
+      "exams": ["CS"],
+      "subjectId": "algo",
+      "topicId": "algo.analysis",
+      "type": "MCQ",
+      "marks": 1,
+      "prompt": "What is the time complexity of this code, as a function of n?\n```\nfor (i = 1; i < n; i = i * 2)\n    for (j = 0; j < i; j++)\n        sum++;\n```",
+      "options": [
+        { "id": "A", "text": "Θ(log n)" },
+        { "id": "B", "text": "Θ(n)" },
+        { "id": "C", "text": "Θ(n log n)" },
+        { "id": "D", "text": "Θ(n²)" }
+      ],
+      "answer": "B",
+      "explanation": "The outer loop takes i = 1, 2, 4, … below n, and the inner loop runs i times. The total is 1 + 2 + 4 + … + 2^k, where 2^k is the largest power of two below n. This equals 2^(k+1) − 1, which is at least n − 1 and less than 2n. So the time is Θ(n).",
+      "shortcut": "A doubling geometric series is about twice its last term.",
+      "source": { "type": "demo" }
+    },
+    {
+      "id": "demo-cs-os-001",
+      "exams": ["CS"],
+      "subjectId": "os",
+      "topicId": "os.process-cpu",
+      "type": "MSQ",
+      "marks": 2,
+      "prompt": "Which of the following statements about CPU scheduling are TRUE? Ignore context-switch time.",
+      "options": [
+        { "id": "A", "text": "If all processes arrive together, non-preemptive Shortest Job First gives the minimum average waiting time." },
+        { "id": "B", "text": "Round Robin with a time quantum larger than every CPU burst behaves like FCFS." },
+        { "id": "C", "text": "Shortest Remaining Time First can starve long processes." },
+        { "id": "D", "text": "FCFS can never suffer from the convoy effect." }
+      ],
+      "answer": ["A", "B", "C"],
+      "explanation": "A: running shorter jobs first reduces the total waiting of the jobs behind them. B: no process is ever preempted, so processes run in arrival order. C: a steady stream of short arrivals can keep a long process waiting. D is false: one long burst at the head of an FCFS queue is exactly the convoy effect.",
+      "source": { "type": "demo" }
+    },
+    {
+      "id": "demo-cs-dl-001",
+      "exams": ["CS"],
+      "subjectId": "digital-logic",
+      "topicId": "digital-logic.number-system",
+      "type": "NAT",
+      "marks": 1,
+      "prompt": "The 8-bit two's complement number 11101100 has what decimal value?",
+      "answer": { "min": -20, "max": -20 },
+      "explanation": "The leading bit is 1, so the number is negative. Invert the bits to get 00010011 and add 1 to get 00010100 = 20. The value is −20.",
+      "shortcut": "Read it as unsigned (236) and subtract 256.",
+      "source": { "type": "demo" }
+    },
+    {
+      "id": "demo-da-prob-001",
+      "exams": ["DA"],
+      "subjectId": "prob-stats",
+      "topicId": "prob-stats.conditional-bayes",
+      "type": "NAT",
+      "marks": 2,
+      "prompt": "A disease affects 1% of a population. A test is positive for 99% of people who have the disease and for 5% of people who do not. A randomly chosen person tests positive. What is the probability that the person has the disease? (Round off to two decimal places.)",
+      "answer": { "min": 0.16, "max": 0.17 },
+      "explanation": "P(positive) = 0.01 × 0.99 + 0.99 × 0.05 = 0.0099 + 0.0495 = 0.0594. By Bayes' theorem, P(disease | positive) = 0.0099 / 0.0594 = 1/6 ≈ 0.17.",
+      "shortcut": "Use 10,000 people: 99 true positives and 495 false positives, so 99 / 594 = 1/6.",
+      "source": { "type": "demo" }
+    },
+    {
+      "id": "demo-da-la-001",
+      "exams": ["DA"],
+      "subjectId": "linear-algebra",
+      "topicId": "linear-algebra.eigenvalues",
+      "type": "MCQ",
+      "marks": 2,
+      "prompt": "What are the eigenvalues of the matrix A, whose rows are [4, 1] and [2, 3]?",
+      "options": [
+        { "id": "A", "text": "1 and 6" },
+        { "id": "B", "text": "2 and 5" },
+        { "id": "C", "text": "3 and 4" },
+        { "id": "D", "text": "−2 and −5" }
+      ],
+      "answer": "B",
+      "explanation": "det(A − λI) = (4 − λ)(3 − λ) − 2 = λ² − 7λ + 10 = (λ − 2)(λ − 5). The eigenvalues are 2 and 5.",
+      "shortcut": "The eigenvalues add to the trace (7) and multiply to the determinant (10).",
+      "source": { "type": "demo" }
+    },
+    {
+      "id": "demo-da-ml-001",
+      "exams": ["DA"],
+      "subjectId": "ml",
+      "topicId": "ml.bias-variance",
+      "type": "MSQ",
+      "marks": 1,
+      "prompt": "A model is overfitting. Which of the following changes would typically reduce its variance?",
+      "options": [
+        { "id": "A", "text": "Collecting more training data from the same distribution" },
+        { "id": "B", "text": "Increasing the strength of L2 regularisation" },
+        { "id": "C", "text": "Increasing the degree of a polynomial regression model" },
+        { "id": "D", "text": "Reducing k to 1 in k-nearest neighbours" }
+      ],
+      "answer": ["A", "B"],
+      "explanation": "More data and stronger regularisation both make the fitted model less sensitive to the particular training sample. A higher polynomial degree and k = 1 make the model more flexible, which raises variance.",
+      "source": { "type": "demo" }
+    }
+  ]
+}

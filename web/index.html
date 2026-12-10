@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>GATE Practice Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">GATE <span>Practice Lab</span></div>
+    <div id="quiz-tools" class="tools" hidden>
+      <div id="timer" class="timer" role="timer" aria-label="Time left">--:--</div>
+      <button id="calc-toggle" class="btn small" type="button" aria-expanded="false">Calc</button>
+      <button id="palette-toggle" class="btn small phone-only" type="button" aria-expanded="false">Questions</button>
+      <button id="submit-btn" class="btn small danger" type="button">Submit</button>
+    </div>
+  </header>
+
+  <p id="warning" class="warning" role="alert" hidden></p>
+
+  <main id="setup" class="page" hidden>
+    <section class="card">
+      <span class="badge demo">Demo questions</span>
+      <h1>Try the full test flow</h1>
+      <p id="setup-summary" class="muted"></p>
+      <ul id="setup-list" class="setup-list"></ul>
+      <label class="field">Duration in minutes
+        <input id="duration" type="number" min="1" max="600" step="1" inputmode="numeric">
+      </label>
+      <p class="muted">MCQ: −⅓ of the marks if wrong. MSQ and NAT: no negative marking.</p>
+      <button id="start-btn" class="btn primary wide" type="button">Start test</button>
+    </section>
+  </main>
+
+  <main id="quiz" class="quiz" hidden>
+    <section class="question-area">
+      <article id="question" class="card"></article>
+      <nav class="actions" aria-label="Question actions">
+        <button id="prev-btn" class="btn" type="button">Previous</button>
+        <button id="clear-btn" class="btn" type="button">Clear Response</button>
+        <button id="mark-btn" class="btn review" type="button">Mark for Review</button>
+        <button id="next-btn" class="btn primary" type="button">Save &amp; Next</button>
+      </nav>
+    </section>
+    <aside id="palette" class="palette">
+      <div class="palette-head">
+        <h2>Question palette</h2>
+        <button id="palette-close" class="btn small phone-only" type="button">Close</button>
+      </div>
+      <div id="palette-grid" class="palette-grid"></div>
+      <ul id="legend" class="legend"></ul>
+    </aside>
+  </main>
+
+  <main id="results" class="page" hidden></main>
+
+  <section id="calculator" class="calculator" aria-label="Scientific calculator" hidden>
+    <div class="calc-head">
+      <button id="angle-mode" class="btn small" type="button">DEG</button>
+      <strong>Calculator</strong>
+      <button id="calc-close" class="btn small" type="button">Close</button>
+    </div>
+    <input id="calc-input" type="text" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Expression">
+    <output id="calc-output" class="calc-output">0</output>
+    <div id="calc-keys" class="calc-keys"></div>
+  </section>
+
+  <dialog id="confirm">
+    <h2>Submit the test?</h2>
+    <p id="confirm-text"></p>
+    <div class="dialog-actions">
+      <button id="confirm-cancel" class="btn" type="button">Keep working</button>
+      <button id="confirm-ok" class="btn danger" type="button">Submit now</button>
+    </div>
+  </dialog>
+
+  <noscript><p class="warning">This app needs JavaScript.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

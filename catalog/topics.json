@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "exams": ["CS", "DA"],
+  "subjects": [
+    {"id": "ga-quant", "name": "Quantitative Aptitude", "group": "General Aptitude", "exams": ["CS", "DA"],
+      "topics": [
+        {"id": "ga-quant.calendar", "name": "Calender"},
+        {"id": "ga-quant.clock", "name": "Clock"},
+        {"id": "ga-quant.average", "name": "Average"},
+        {"id": "ga-quant.percentage", "name": "Percentage"},
+        {"id": "ga-quant.profit-loss", "name": "Profit and Loss"},
+        {"id": "ga-quant.mixture-alligation", "name": "Mixture and Alligation"},
+        {"id": "ga-quant.number-system", "name": "Number System"},
+        {"id": "ga-quant.counting", "name": "Counting Theroy"},
+        {"id": "ga-quant.time-work", "name": "Time and Work"},
+        {"id": "ga-quant.pipe-cistern", "name": "Pipe and Cistern"},
+        {"id": "ga-quant.time-distance", "name": "Time and distance"},
+        {"id": "ga-quant.boat-train-race", "name": "Boat, Train and Races"},
+        {"id": "ga-quant.mensuration", "name": "Mensuration"},
+        {"id": "ga-quant.data-interpretation", "name": "Data Interpretation"},
+        {"id": "ga-quant.interest", "name": "Interest"}
+      ]},
+    {"id": "ga-analytical", "name": "Analytical Aptitude", "group": "General Aptitude", "exams": ["CS", "DA"],
+      "topics": [
+        {"id": "ga-analytical.blood-relation", "name": "Blood Relation"},
+        {"id": "ga-analytical.coding-decoding", "name": "Coding Decoding"},
+        {"id": "ga-analytical.direction-sense", "name": "Direction sense"},
+        {"id": "ga-analytical.arrangement-ranking", "name": "Arrangements Ranking"},
+        {"id": "ga-analytical.problem-solving", "name": "Problem Solving"},
+        {"id": "ga-analytical.cube-dice", "name": "Cubes and Dices"},
+        {"id": "ga-analytical.venn-diagram", "name": "Venn Diagrams"}
+      ]},
+    {"id": "ga-spatial", "name": "Snatial Antitude", "group": "General Aptitude", "exams": ["CS", "DA"],
+      "topics": [
+        {"id": "ga-spatial.image-formation", "name": "Formation of Images"},
+        {"id": "ga-spatial.paper-folding", "name": "Paper Folding and Cutting"}
+      ]},
+    {"id": "ga-verbal", "name": "Verbel Aptitude", "group": "General Aptitude", "exams": ["CS", "DA"],
+      "topics": [
+        {"id": "ga-verbal.parts-of-speech", "name": "Part of speech"},
+        {"id": "ga-verbal.non-grammar", "name": "Non-Grammer"},
+        {"id": "ga-verbal.vocabulary", "name": "Vocabulary"},
+        {"id": "ga-verbal.reading-comprehension", "name": "Reading Comprehension"}
+      ]},
+    {"id": "c-prog", "name": "C Programming", "exams": ["CS"],
+      "topics": [
+        {"id": "c-prog.types-operators", "name": "Data Types and Operators"},
+        {"id": "c-prog.control-flow", "name": "Control Flow Statement"},
+        {"id": "c-prog.functions-storage", "name": "Function and Storage Classes"},
+        {"id": "c-prog.array-pointer", "name": "Array and pointer"},
+        {"id": "c-prog.string", "name": "String"},
+        {"id": "c-prog.struct-union", "name": "Structure and Union"}
+      ]},
+    {"id": "ds", "name": "DataStructure", "exams": ["CS"],
+      "topics": [
+        {"id": "ds.array", "name": "Array"},
+        {"id": "ds.linked-list", "name": "Linked List"},
+        {"id": "ds.stack-queue", "name": "Stack and Queue"},
+        {"id": "ds.tree", "name": "Tree"},
+        {"id": "ds.hashing", "name": "Hashing"}
+      ]},
+    {"id": "algo", "name": "Algorithms", "exams": ["CS", "DA"], "confirmMapping": "Shared by CS and DA. The DA 2027 syllabus names search, sorting and graph algorithms, not Greedy Method or Dynamic Programming.",
+      "topics": [
+        {"id": "algo.analysis", "name": "Analysis of Algorithms"},
+        {"id": "algo.divide-conquer", "name": "Divide and Conquer"},
+        {"id": "algo.greedy", "name": "Greedy Method"},
+        {"id": "algo.dynamic-programming", "name": "Dynamic Programming"},
+        {"id": "algo.misc", "name": "Miscellaneous"}
+      ]},
+    {"id": "os", "name": "Operating System", "exams": ["CS"],
+      "topics": [
+        {"id": "os.process-cpu", "name": "Process Management and CPU Scheduling"},
+        {"id": "os.sync-deadlock", "name": "Process Synchronization and Deadlock"},
+        {"id": "os.memory", "name": "Memory Management"},
+        {"id": "os.file-disk", "name": "File System and Disk Management"}
+      ]},
+    {"id": "digital-logic", "name": "Digital Logic", "exams": ["CS"],
+      "topics": [
+        {"id": "digital-logic.number-system", "name": "Number System"},
+        {"id": "digital-logic.boolean-kmap", "name": "Boolean and K-map"},
+        {"id": "digital-logic.gates", "name": "Basic Logic GATE"},
+        {"id": "digital-logic.combinational", "name": "Combinational Circuit"},
+        {"id": "digital-logic.sequential", "name": "Sequential Circuit"}
+      ]},
+    {"id": "prob-stats", "name": "Probability and Statistics", "exams": ["CS", "DA"], "confirmMapping": "Shared by CS and DA. Some topics (sampling and hypothesis tests) may be DA only.",
+      "topics": [
+        {"id": "prob-stats.general", "name": "General Question"},
+        {"id": "prob-stats.exclusive-independent", "name": "Mutually Exclusive and Independent Events"},
+        {"id": "prob-stats.conditional-bayes", "name": "Conditional Probability and Bayes' Theorems"},
+        {"id": "prob-stats.discrete-rv", "name": "Discrete Random Variable"},
+        {"id": "prob-stats.binomial", "name": "Binomial Distribution"},
+        {"id": "prob-stats.poisson", "name": "Poisson Distribution"},
+        {"id": "prob-stats.continuous-rv", "name": "Continuous Random Variable"},
+        {"id": "prob-stats.exponential", "name": "Exponential Distribution"},
+        {"id": "prob-stats.uniform", "name": "Uniform Distribution"},
+        {"id": "prob-stats.normal", "name": "Normal Distribution"},
+        {"id": "prob-stats.correlation-regression", "name": "Correlation - Regression"},
+        {"id": "prob-stats.bivariate-discrete", "name": "Bivariate Random Variable (Discrete)"},
+        {"id": "prob-stats.bivariate-continuous", "name": "Bivariate Random Variable (Continuous)"},
+        {"id": "prob-stats.sampling", "name": "Sampling"},
+        {"id": "prob-stats.z-t-test", "name": "Z-Test and t-Test"},
+        {"id": "prob-stats.chi-square", "name": "Chi-square Test"}
+      ]},
+    {"id": "calculus", "name": "Calculus and Optimization", "exams": ["CS", "DA"], "confirmMapping": "Shared by CS and DA. DA 2027 lists single-variable calculus only, so Multiple Integration is likely not DA.",
+      "topics": [
+        {"id": "calculus.functions-graphs", "name": "Functions and Graph"},
+        {"id": "calculus.limits", "name": "Limits"},
+        {"id": "calculus.continuity-differentiability", "name": "Continuity and Differentiability"},
+        {"id": "calculus.taylor-maclaurin", "name": "Taylor and Maclaurin Series"},
+        {"id": "calculus.mean-value", "name": "Mean Value Theorems"},
+        {"id": "calculus.derivatives", "name": "Derivatives and Their Types"},
+        {"id": "calculus.maxima-minima", "name": "Maxima and Minima"},
+        {"id": "calculus.optimization", "name": "Application of Maxima and Minima (Optimizaion)"},
+        {"id": "calculus.leibnitz-rule", "name": "Leibnitz Rule of Differentiation with integration"},
+        {"id": "calculus.single-integration", "name": "Single Integration"},
+        {"id": "calculus.beta-gamma", "name": "Beta and Gamma Function"},
+        {"id": "calculus.integration-applications", "name": "Application of single Integration"},
+        {"id": "calculus.multiple-integration", "name": "Multiple Integration and its Application"}
+      ]},
+    {"id": "linear-algebra", "name": "Linear Algebra", "exams": ["CS", "DA"], "confirmMapping": "Shared by CS and DA. Some topics (projection, SVD, quadratic forms) may be DA only.",
+      "topics": [
+        {"id": "linear-algebra.determinants", "name": "Basics of Determinants"},
+        {"id": "linear-algebra.matrices", "name": "Basics of Matrices"},
+        {"id": "linear-algebra.rank", "name": "Rank of Matirx"},
+        {"id": "linear-algebra.non-homogeneous", "name": "Non-Homogeneous System"},
+        {"id": "linear-algebra.homogeneous", "name": "Homogeneous System"},
+        {"id": "linear-algebra.eigenvalues", "name": "Eigen Values"},
+        {"id": "linear-algebra.cayley-hamilton", "name": "Cayley-Hamilton Theorems"},
+        {"id": "linear-algebra.eigenvectors", "name": "Eigen Vector and Diagnoalisation"},
+        {"id": "linear-algebra.vector-space", "name": "Vector Space"},
+        {"id": "linear-algebra.projection", "name": "Projection Matrix"},
+        {"id": "linear-algebra.quadratic-form", "name": "Quadratic Formation"},
+        {"id": "linear-algebra.svd", "name": "Singular Value Decomposition"},
+        {"id": "linear-algebra.partition", "name": "Partition Matrix"}
+      ]},
+    {"id": "python", "name": "Programming in python", "exams": ["DA"],
+      "topics": [
+        {"id": "python.types-operators", "name": "Data Type and Operators"},
+        {"id": "python.control-flow", "name": "Caontrol Flow Statement"},
+        {"id": "python.collections-strings", "name": "Python Collection and String Handaling"},
+        {"id": "python.functions", "name": "Functions and Functional Programming"},
+        {"id": "python.classes-modules", "name": "Classed and Modules"}
+      ]},
+    {"id": "ds-python", "name": "Data Structure and Python", "exams": ["DA"],
+      "topics": [
+        {"id": "ds-python.list-array", "name": "Lists and Array"},
+        {"id": "ds-python.stack", "name": "Stack"},
+        {"id": "ds-python.queue-hashtable", "name": "Queues and HashTable"},
+        {"id": "ds-python.linked-list", "name": "Linked List"},
+        {"id": "ds-python.tree", "name": "Tree"}
+      ]},
+    {"id": "ml", "name": "Machine Learning", "exams": ["DA"],
+      "topics": [
+        {"id": "ml.regression", "name": "Regression"},
+        {"id": "ml.classification", "name": "Classification"},
+        {"id": "ml.nearest-neighbour", "name": "Nearest Neighbour"},
+        {"id": "ml.decision-tree", "name": "Decision Tree"},
+        {"id": "ml.bias-variance", "name": "Bias and Variance"},
+        {"id": "ml.bayesian", "name": "Bayesian Learning"},
+        {"id": "ml.svm", "name": "Support Vector Machine"},
+        {"id": "ml.lda", "name": "Linear Discriminant Analysis"},
+        {"id": "ml.mlp", "name": "Multi Layer Perceptron"}
+      ]},
+    {"id": "ai", "name": "Artificial Intelligence", "exams": ["DA"],
+      "topics": [
+        {"id": "ai.uninformed-search", "name": "Un-Informed Search"},
+        {"id": "ai.informed-search", "name": "Informed Search"},
+        {"id": "ai.adversarial-search", "name": "Adversarial Search"},
+        {"id": "ai.logic", "name": "Preposition and Predictive Logic"},
+        {"id": "ai.misc", "name": "Miscellaneous"}
+      ]},
+    {"id": "dbms", "name": "Database Management System", "exams": ["CS", "DA"],
+      "topics": []},
+    {"id": "coa", "name": "Computer Organization and Architecture", "exams": ["CS"],
+      "topics": []},
+    {"id": "toc", "name": "Theroy of Computation", "exams": ["CS"],
+      "topics": []},
+    {"id": "cn", "name": "Computer Networks", "exams": ["CS"],
+      "topics": []},
+    {"id": "compiler", "name": "Compiler Design", "exams": ["CS"],
+      "topics": []},
+    {"id": "discrete-math", "name": "Discrete Math", "exams": ["CS"],
+      "topics": []}
+  ]
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+
+# Private data lives outside this repository; never commit it by accident.
+database/
+patches/
+*.patch
+
+# Android signing material and local build files
+*.jks
+*.keystore
+keystore.properties
+local.properties
+build/
+.gradle/
