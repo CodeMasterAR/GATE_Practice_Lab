@@ -92,8 +92,8 @@ class DataTest(unittest.TestCase):
 
     def test_catalog_size(self):
         self.assertEqual(len(self.subjects), 22)
-        self.assertEqual(sum(len(s["topics"]) for s in self.subjects), 119)
-        self.assertEqual(sum(not s["topics"] for s in self.subjects), 6)
+        self.assertEqual(sum(len(s["topics"]) for s in self.subjects), 153)
+        self.assertEqual(sum(not s["topics"] for s in self.subjects), 0)
 
     def test_six_demo_questions_cover_both_exams_and_all_types(self):
         self.assertEqual(len(self.demo), 6)

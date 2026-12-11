@@ -30,8 +30,7 @@ function subjectTree(catalog, counts) {
       .map((t) => el('li', { textContent: `${t.name}: ${counts.byTopic[t.id]}` }))))));
 }
 
-function render({ catalog, exists, batches, diagrams, ignored }) {
-  const { questions, reports } = loadBank(batches, catalog, diagrams);
+function render({ catalog, exists, ignored }, { questions, reports }) {
   const counts = countBank(questions);
   const d = counts.byDifficulty;
   const rejected = reports.filter((r) => r.errors.length).length;
@@ -56,14 +55,28 @@ function render({ catalog, exists, batches, diagrams, ignored }) {
   return nodes;
 }
 
-// Rereads database/ so newly added batches show up.
-export async function refreshBank() {
+const two = (n) => String(n).padStart(2, '0');
+
+// Rereads database/ so newly added batches show up. Returns the loaded bank
+// ({ catalog, batches, diagrams, questions, reports }), or null if it failed.
+export async function refreshBank({ announce = false } = {}) {
   const request = ++latest;
   let nodes;
+  let bank = null;
   try {
-    nodes = render(await readBankFiles());
+    const files = await readBankFiles();
+    bank = { ...files, ...loadBank(files.batches, files.catalog, files.diagrams) };
+    nodes = render(files, bank);
   } catch (error) {
     nodes = [el('p', { className: 'bank-errors', textContent: `Could not read the bank (${error.message}). Is the updated server running?` })];
   }
-  if (request === latest) $('bank-body').replaceChildren(...nodes);
+  if (request !== latest) return bank;
+  $('bank-body').replaceChildren(...nodes);
+  if (announce) {
+    const t = new Date();
+    $('bank-status').textContent = bank
+      ? `Reloaded at ${two(t.getHours())}:${two(t.getMinutes())}:${two(t.getSeconds())}`
+      : 'Reload failed.';
+  }
+  return bank;
 }

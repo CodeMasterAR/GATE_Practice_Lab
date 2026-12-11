@@ -9,6 +9,12 @@ export const DIFFICULTIES = ['easy', 'medium', 'hard'];
 export const SOURCE_TYPES = ['practice_book', 'ai_generated', 'previous_year', 'manual'];
 const SHARED_GROUP = 'General Aptitude';
 
+// Space-saving file layout for a batch: one compact question per line, so a
+// file stays readable and editable per question. Same as to_json in server.py.
+export function formatBatch(questions) {
+  return `{"schemaVersion":${BANK_SCHEMA_VERSION},"questions":[\n${questions.map((q) => JSON.stringify(q)).join(',\n')}\n]}\n`;
+}
+
 const isText = (value) => typeof value === 'string' && value.trim() !== '';
 
 // Ignores spacing differences, but keeps code blocks exact (Python indentation matters).
@@ -113,7 +119,7 @@ export function loadBank(batches, catalog, diagramFiles = []) {
   const sorted = [...batches].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 
   for (const batch of sorted) {
-    const report = { name: batch.name, added: 0, duplicates: [], errors: [] };
+    const report = { name: batch.name, added: 0, duplicates: [], matches: [], errors: [] };
     reports.push(report);
     let data;
     try {
@@ -147,7 +153,10 @@ export function loadBank(batches, catalog, diagramFiles = []) {
       };
       const sameId = newIds.get(q.id) ?? byId.get(q.id);
       if (sameId) {
-        if (sameId.full === record.full) report.duplicates.push(`${label}: already in ${sameId.batch}`);
+        if (sameId.full === record.full) {
+          report.duplicates.push(`${label}: already in ${sameId.batch}`);
+          report.matches.push(sameId.id);
+        }
         else report.errors.push(`${label}: this id belongs to a different record in ${sameId.batch}`);
         return;
       }
@@ -155,7 +164,10 @@ export function loadBank(batches, catalog, diagramFiles = []) {
       const same = newContent.get(key) ?? byContent.get(key);
       if (same) {
         const where = `same question as ${same.id} in ${same.batch}`;
-        if (same.answer === record.answer) report.duplicates.push(`${label}: ${where}`);
+        if (same.answer === record.answer) {
+          report.duplicates.push(`${label}: ${where}`);
+          report.matches.push(same.id);
+        }
         else report.errors.push(`${label}: ${where}, but the answer differs`);
         return;
       }

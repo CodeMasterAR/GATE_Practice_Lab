@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <title>GATE Practice Lab</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">GATE <span>Practice Lab</span></div>
+    <div class="brand"><span class="logo" aria-hidden="true">G</span>GATE <span>Practice Lab</span></div>
     <div id="quiz-tools" class="tools" hidden>
       <div id="timer" class="timer" role="timer" aria-label="Time left">--:--</div>
       <button id="calc-toggle" class="btn small" type="button" aria-expanded="false">Calc</button>
@@ -22,22 +22,152 @@
   <p id="warning" class="warning" role="alert" hidden></p>
 
   <main id="setup" class="page" hidden>
-    <section class="card">
-      <span class="badge demo">Demo questions</span>
-      <h1>Try the full test flow</h1>
-      <p id="setup-summary" class="muted"></p>
-      <ul id="setup-list" class="setup-list"></ul>
-      <label class="field">Duration in minutes
-        <input id="duration" type="number" min="1" max="600" step="1" inputmode="numeric">
-      </label>
-      <p class="muted">MCQ: −⅓ of the marks if wrong. MSQ and NAT: no negative marking.</p>
-      <button id="start-btn" class="btn primary wide" type="button">Start test</button>
+    <section class="hero" aria-label="Summary">
+      <div class="tile"><strong id="hero-bank">–</strong><span>questions in bank</span></div>
+      <div class="tile"><strong id="hero-tests">–</strong><span>tests taken</span></div>
+      <div class="tile"><strong id="hero-score">–</strong><span>average score</span></div>
+      <div class="tile"><strong id="hero-due">–</strong><span>mistakes due</span></div>
     </section>
+
+    <section id="filters-card" class="card">
+      <h1>New test</h1>
+      <div id="f-mode" class="seg seg-big" role="radiogroup" aria-label="Test type"></div>
+
+      <p class="label">Exam</p>
+      <div id="f-exam" class="seg" role="radiogroup" aria-label="Exam"></div>
+
+      <div id="practice-fields">
+        <fieldset class="pick">
+          <legend>Subjects</legend>
+          <div id="f-subjects" class="pick-list"></div>
+        </fieldset>
+        <fieldset class="pick">
+          <legend>Topics</legend>
+          <div id="f-topics" class="pick-list"></div>
+        </fieldset>
+
+        <p class="label">Number of questions</p>
+        <div class="stepper-row">
+          <div class="stepper">
+            <button id="f-count-down" class="btn icon" type="button" aria-label="Fewer questions">−</button>
+            <input id="f-count" type="number" min="1" max="200" step="1" inputmode="numeric" aria-label="Number of questions">
+            <button id="f-count-up" class="btn icon" type="button" aria-label="More questions">+</button>
+          </div>
+          <div id="f-count-quick" class="quick" aria-label="Quick choices"></div>
+        </div>
+
+        <p class="label">Difficulty</p>
+        <div id="f-difficulty" class="seg" role="radiogroup" aria-label="Difficulty"></div>
+      </div>
+
+      <div id="mock-fields" hidden>
+        <p class="muted">Like the real paper: 65 questions, 100 marks, 180 minutes.
+          General Aptitude 5 one-mark + 5 two-mark, then subjects 25 one-mark + 30 two-mark.</p>
+        <table id="mock-table" class="mini-table"></table>
+        <label class="switch"><input id="f-allow-short" type="checkbox"><span class="track" aria-hidden="true"></span>
+          <span>If the bank is short, start with what is available (time scales with marks)</span></label>
+      </div>
+
+      <p class="label">Questions to use</p>
+      <div id="f-pool" class="seg" role="radiogroup" aria-label="Questions to use"></div>
+      <p class="label">Answer key</p>
+      <div id="f-answers" class="seg" role="radiogroup" aria-label="Answer key"></div>
+      <p class="hint">Questions with a disputed answer are never used.</p>
+
+      <p id="f-eligible" class="eligible" role="status"></p>
+      <div class="action-bar">
+        <button id="offline-btn" class="btn primary big" type="button">Start offline test</button>
+        <button id="online-btn" class="btn big" type="button">Get new questions from AI</button>
+      </div>
+    </section>
+
+    <section id="online-card" class="card" hidden>
+      <h2>Questions from AI</h2>
+      <p id="online-summary" class="muted"></p>
+      <label class="switch"><input id="online-pyq" type="checkbox"><span class="track" aria-hidden="true"></span>
+        <span>Ask for previous-year GATE questions (with source and answer-key reference)</span></label>
+      <ol class="steps">
+        <li>
+          <h3>Copy this prompt into Claude, ChatGPT or Gemini</h3>
+          <textarea id="online-prompt" class="code-box" rows="7" readonly></textarea>
+          <button id="online-copy" class="btn" type="button">Copy prompt</button>
+        </li>
+        <li>
+          <h3>Paste the reply, or upload it as a file</h3>
+          <textarea id="online-reply" class="code-box" rows="5" placeholder="Paste the JSON reply here" spellcheck="false"></textarea>
+          <div class="button-row">
+            <button id="online-check" class="btn primary" type="button">Check reply</button>
+            <label class="btn file-btn">Upload .json<input id="online-file" type="file" accept=".json,.txt,application/json,text/plain"></label>
+          </div>
+          <div class="progress" aria-hidden="true"><span id="online-bar"></span></div>
+          <p id="online-progress" class="eligible" role="status"></p>
+          <ul id="online-problems" class="problems"></ul>
+        </li>
+        <li id="cc-section" hidden>
+          <h3>Cross-check with a different AI (recommended)</h3>
+          <p class="muted">It solves the questions without seeing the answers. Questions where both agree count as checked.</p>
+          <textarea id="cc-prompt" class="code-box" rows="5" readonly></textarea>
+          <button id="cc-copy" class="btn" type="button">Copy check prompt</button>
+          <textarea id="cc-reply" class="code-box" rows="4" placeholder="Paste the second AI's JSON reply here" spellcheck="false"></textarea>
+          <div class="button-row">
+            <button id="cc-check" class="btn primary" type="button">Compare answers</button>
+            <button id="cc-drop" class="btn" type="button" hidden>Replace the questions that disagree</button>
+          </div>
+          <p id="cc-status" class="eligible" role="status"></p>
+          <ul id="cc-results" class="problems"></ul>
+        </li>
+      </ol>
+      <div class="action-bar">
+        <button id="online-save" class="btn primary big" type="button" disabled>Save to bank and continue</button>
+        <button id="online-reset" class="btn" type="button">Start this set again</button>
+        <button id="online-close" class="btn" type="button">Back</button>
+      </div>
+    </section>
+
+    <section id="ready-card" class="card" hidden>
+      <h2 id="ready-title">Your test is ready</h2>
+      <p id="ready-summary" class="muted"></p>
+      <ul id="ready-topics" class="setup-list"></ul>
+      <p class="label">Duration (minutes)</p>
+      <div class="stepper-row">
+        <div class="stepper">
+          <button id="dur-down" class="btn icon" type="button" aria-label="Less time">−</button>
+          <input id="duration" type="number" min="1" max="600" step="1" inputmode="numeric" aria-label="Duration in minutes">
+          <button id="dur-up" class="btn icon" type="button" aria-label="More time">+</button>
+        </div>
+        <div id="dur-quick" class="quick" aria-label="Quick choices"></div>
+      </div>
+      <p class="hint">MCQ: −⅓ of the marks if wrong. MSQ and NAT: no negative marking.</p>
+      <div class="action-bar">
+        <button id="start-btn" class="btn primary big" type="button">Start test</button>
+        <button id="repick-btn" class="btn" type="button">Pick other questions</button>
+        <button id="ready-back" class="btn" type="button">Back</button>
+      </div>
+    </section>
+
+    <section class="card link-card">
+      <div>
+        <h2>Performance</h2>
+        <p id="perf-summary" class="muted">Your submitted tests, weekly progress and strong and weak topics.</p>
+      </div>
+      <button id="dashboard-btn" class="btn" type="button">Open dashboard</button>
+    </section>
+
     <section class="card bank">
       <h2>Your question bank</h2>
       <div id="bank-body"><p class="muted">Reading…</p></div>
-      <button id="bank-reload" class="btn" type="button">Reload bank</button>
-      <p class="muted">Tests from your bank (Offline mode) arrive in the next update.</p>
+      <div class="button-row">
+        <button id="bank-reload" class="btn" type="button">Reload bank</button>
+        <span id="bank-status" class="muted" role="status"></span>
+      </div>
+    </section>
+
+    <section class="card link-card">
+      <div>
+        <span class="badge demo">Demo</span>
+        <p class="muted">Six original questions that show the full test flow.</p>
+      </div>
+      <button id="demo-btn" class="btn" type="button">Try the demo</button>
     </section>
   </main>
 
@@ -62,6 +192,8 @@
   </main>
 
   <main id="results" class="page" hidden></main>
+
+  <main id="dashboard" class="page" hidden></main>
 
   <section id="calculator" class="calculator" aria-label="Scientific calculator" hidden>
     <div class="calc-head">

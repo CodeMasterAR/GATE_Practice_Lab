@@ -53,7 +53,8 @@ export function validateQuestion(q) {
   return errors;
 }
 
-export function createAttempt({ questions, durationMinutes, now, id }) {
+// meta: optional details kept with the attempt (mode, filters) for history.
+export function createAttempt({ questions, durationMinutes, now, id, meta = null }) {
   if (!questions.length) throw new Error('A test needs at least one question');
   if (!(durationMinutes > 0)) throw new Error('Duration must be positive');
   const attempt = {
@@ -69,6 +70,9 @@ export function createAttempt({ questions, durationMinutes, now, id }) {
     responses: {},
     visited: { [questions[0].id]: true },
     marked: {},
+    timeOn: {}, // milliseconds spent on each question
+    enteredAt: now, // when the current question was opened
+    meta,
   };
   return attempt;
 }
@@ -77,9 +81,20 @@ export function isOpen(attempt, now) {
   return attempt.submittedAt === null && now < attempt.deadline;
 }
 
+// Adds the time since the current question was opened to that question.
+// Older saved attempts have no timeOn; they start counting from here.
+function noteTime(attempt, now) {
+  attempt.timeOn ??= {};
+  const id = attempt.questions[attempt.current].id;
+  const from = Math.max(attempt.enteredAt ?? now, attempt.startedAt);
+  attempt.timeOn[id] = (attempt.timeOn[id] ?? 0) + Math.max(0, Math.min(now, attempt.deadline) - from);
+  attempt.enteredAt = now;
+}
+
 export function goTo(attempt, index, now) {
   if (!isOpen(attempt, now)) return false;
   if (index < 0 || index >= attempt.questions.length) return false;
+  noteTime(attempt, now);
   attempt.current = index;
   attempt.visited[attempt.questions[index].id] = true;
   return true;
@@ -122,6 +137,7 @@ export function counts(attempt) {
 // Submitting after the deadline records the deadline as the submit time.
 export function submit(attempt, now) {
   if (attempt.submittedAt !== null) return false;
+  noteTime(attempt, now);
   attempt.autoSubmitted = now >= attempt.deadline;
   attempt.submittedAt = Math.min(now, attempt.deadline);
   return true;
@@ -149,6 +165,7 @@ export function scoreAttempt(attempt) {
   const items = attempt.questions.map((q) => ({
     id: q.id,
     ...scoreQuestion(q, attempt.responses[q.id]),
+    timeMs: attempt.timeOn?.[q.id] ?? 0,
   }));
   const count = (o) => items.filter((i) => i.outcome === o).length;
   const correct = count('correct');

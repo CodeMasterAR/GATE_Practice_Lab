@@ -170,16 +170,56 @@
         {"id": "ai.misc", "name": "Miscellaneous"}
       ]},
     {"id": "dbms", "name": "Database Management System", "exams": ["CS", "DA"],
-      "topics": []},
+      "topics": [
+        {"id": "dbms.er-model", "name": "ER Model"},
+        {"id": "dbms.relational-model", "name": "Relational Model, Relational Algebra and Tuple Calculus"},
+        {"id": "dbms.sql", "name": "SQL"},
+        {"id": "dbms.normalization", "name": "Integrity Constraints and Normal Forms"},
+        {"id": "dbms.file-indexing", "name": "File Organization and Indexing (B and B+ Trees)"},
+        {"id": "dbms.transactions", "name": "Transactions and Concurrency Control", "exams": ["CS"]},
+        {"id": "dbms.data-warehousing", "name": "Data Transformation and Warehousing", "exams": ["DA"]}
+      ]},
     {"id": "coa", "name": "Computer Organization and Architecture", "exams": ["CS"],
-      "topics": []},
+      "topics": [
+        {"id": "coa.instructions", "name": "Machine Instructions and Addressing Modes"},
+        {"id": "coa.datapath", "name": "ALU, Data-path and Control Unit"},
+        {"id": "coa.pipelining", "name": "Instruction Pipelining and Hazards"},
+        {"id": "coa.memory", "name": "Memory Hierarchy: Cache, Main and Secondary Memory"},
+        {"id": "coa.io", "name": "I/O Interface (Interrupt and DMA)"}
+      ]},
     {"id": "toc", "name": "Theroy of Computation", "exams": ["CS"],
-      "topics": []},
+      "topics": [
+        {"id": "toc.regular", "name": "Regular Expressions and Finite Automata"},
+        {"id": "toc.cfg-pda", "name": "Context-free Grammars and Push-down Automata"},
+        {"id": "toc.properties", "name": "Regular and Context-free Languages, Pumping Lemma"},
+        {"id": "toc.turing", "name": "Turing Machines and Undecidability"}
+      ]},
     {"id": "cn", "name": "Computer Networks", "exams": ["CS"],
-      "topics": []},
+      "topics": [
+        {"id": "cn.layering", "name": "Layering: OSI and TCP/IP"},
+        {"id": "cn.switching", "name": "Packet, Circuit and Virtual Circuit Switching"},
+        {"id": "cn.data-link", "name": "Data Link Layer: Framing, Error Detection, MAC, Ethernet"},
+        {"id": "cn.routing", "name": "Routing: Shortest Path, Flooding, Distance Vector, Link State"},
+        {"id": "cn.ip", "name": "IP Addressing, IPv4, CIDR, ARP, DHCP, ICMP, NAT, Fragmentation"},
+        {"id": "cn.transport", "name": "Transport Layer: Flow and Congestion Control, UDP, TCP, Sockets"},
+        {"id": "cn.application", "name": "Application Layer: DNS, SMTP, HTTP, FTP, Email"}
+      ]},
     {"id": "compiler", "name": "Compiler Design", "exams": ["CS"],
-      "topics": []},
+      "topics": [
+        {"id": "compiler.lexical", "name": "Lexical Analysis"},
+        {"id": "compiler.parsing", "name": "Parsing"},
+        {"id": "compiler.sdt", "name": "Syntax-directed Translation"},
+        {"id": "compiler.runtime", "name": "Runtime Environments"},
+        {"id": "compiler.intermediate", "name": "Intermediate Code Generation"},
+        {"id": "compiler.optimization", "name": "Local Optimisation and Data Flow Analysis"}
+      ]},
     {"id": "discrete-math", "name": "Discrete Math", "exams": ["CS"],
-      "topics": []}
+      "topics": [
+        {"id": "discrete-math.logic", "name": "Propositional and First Order Logic"},
+        {"id": "discrete-math.sets-relations", "name": "Sets, Relations, Functions, Partial Orders and Lattices"},
+        {"id": "discrete-math.groups", "name": "Monoids and Groups"},
+        {"id": "discrete-math.graphs", "name": "Graphs: Connectivity, Matching, Colouring"},
+        {"id": "discrete-math.combinatorics", "name": "Combinatorics: Counting, Recurrences, Generating Functions"}
+      ]}
   ]
 }

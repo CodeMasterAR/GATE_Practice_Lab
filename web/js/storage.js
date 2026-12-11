@@ -1,32 +1,43 @@
-// Saves the current attempt. The Android app can replace this module.
+// Browser storage for the running attempt, the unfinished Online set and the
+// last filters. The Android app can replace this module.
 const KEY = 'gate-practice-lab.attempt';
+const ONLINE_KEY = 'gate-practice-lab.online';
+const FILTERS_KEY = 'gate-practice-lab.filters';
 
-export function loadAttempt() {
+function read(key) {
   try {
-    return JSON.parse(localStorage.getItem(KEY));
+    return JSON.parse(localStorage.getItem(key));
   } catch {
     return null;
   }
 }
 
 // Returns false when the browser refuses to store data.
-export function saveAttempt(attempt) {
+function write(key, value) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(attempt));
+    localStorage.setItem(key, JSON.stringify(value));
     return true;
   } catch {
     return false;
   }
 }
 
-export function clearAttempt() {
+function remove(key) {
   try {
-    localStorage.removeItem(KEY);
+    localStorage.removeItem(key);
   } catch {
     // Nothing to clear if storage is unavailable.
   }
 }
 
-export function isAttemptKey(key) {
-  return key === KEY;
-}
+export const loadAttempt = () => read(KEY);
+export const saveAttempt = (attempt) => write(KEY, attempt);
+export const clearAttempt = () => remove(KEY);
+export const isAttemptKey = (key) => key === KEY;
+
+export const loadOnline = () => read(ONLINE_KEY);
+export const saveOnline = (pending) => write(ONLINE_KEY, pending);
+export const clearOnline = () => remove(ONLINE_KEY);
+
+export const loadFilters = () => read(FILTERS_KEY);
+export const saveFilters = (filters) => write(FILTERS_KEY, filters);

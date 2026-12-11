@@ -33,7 +33,12 @@ to `database/`. The APK may use its own storage and the Android file picker.
 
 ## Phase 2: filters, offline questions, performance
 
-Progress: 2a (bank format, loading, counts) done. 2b and 2c to do.
+Progress: done, waiting for your browser checks.
+- 2a: bank format, loading, counts.
+- 2b-1: bulk practice-book importer with diagram file checks; `--check` validates only.
+- 2b-2: diagrams served from `database/diagrams/` and shown in tests and review.
+- 2b-3: filters and Offline mode (`web/js/selection.js`).
+- 2c: history in `database/history/` and dashboard (`web/js/stats.js`).
 
 Setup and bank
 - Exam filter All/CS/DA. Subject and topic multi-select with All. Subjects follow
@@ -57,12 +62,17 @@ Performance
 - Reopen a completed attempt to review answers and solutions.
 
 Practice-book imports
+- Bulk route: `tools/import_book.mjs` checks all JSON files of one book in
+  `database/imports/BOOKCODE/` with `web/js/bank.js` and writes one database
+  patch. Images are cropped and copied by hand to `database/diagrams/BOOKCODE/`.
 - Convert supplied JSON to the bank format using existing IDs. Keep text, options,
   answers and book/chapter reference. Source `practice_book`. Flag missing
   answers, unclear topics and inconsistencies. Deliver one database patch,
   preferably adding a new uniquely named batch file.
 
 ## Phase 3: Online mode (manual AI copy and paste)
+
+Progress: done, waiting for your browser checks (`web/js/online.js`).
 
 - Filters, count, Online: copy a short self-contained prompt (exact count,
   filters, valid IDs, JSON format, answer and explanation rules, JSON only),
@@ -75,6 +85,18 @@ Practice-book imports
   several replies.
 - Save to the permanent bank before starting. Reimports reuse the stored record.
 - No API key or AI subscription.
+
+## Accuracy and practice improvements (done, waiting for your browser checks)
+
+- Answer status checked/unchecked/disputed (`web/js/quality.js`); reviews in
+  `database/reviews/`; disputed answers never used; "Checked only" option.
+- Online cross-check with a second AI before saving.
+- Catalog topics for DBMS, COA, TOC, CN, Compiler Design, Discrete Math (GATE syllabus).
+- Full mock in the GATE pattern with sections.
+- Analysis: recency-weighted accuracy with a confidence range, time per question,
+  marks lost to negative marking, slow mistakes, your record per question.
+- Mistakes test with spaced return (2 days).
+- New UI: summary tiles, tap-button choices, steppers, switches, light theme.
 
 ## Phase 4: Android APK
 
