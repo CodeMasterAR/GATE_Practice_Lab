@@ -211,6 +211,20 @@ function practiseMistakes() {
   window.scrollTo(0, 0);
 }
 
+// From the dashboard: a practice test of one topic (up to 10 questions).
+function practiseTopic(topicId) {
+  const subject = bank?.catalog.subjects.find((s) => s.topics.some((t) => t.id === topicId));
+  if (!subject) return;
+  const filters = {
+    ...currentFilters(), mode: 'practice', exam: 'All', subjects: [subject.id], topics: [topicId],
+    difficulty: '', pool: 'all',
+  };
+  const available = eligibleQuestions(bank.questions, bank.catalog, { ...filters, count: 1 }, context()).length;
+  savedFilters = { ...filters, count: Math.max(1, Math.min(10, available)) };
+  showSetup();
+  window.scrollTo(0, 0);
+}
+
 function startOnline() {
   if (!bank) return;
   showCard('online-card');
@@ -443,6 +457,7 @@ async function openDashboard() {
     due: due.due.size,
     waiting: due.waiting.size,
     onMistakes: practiseMistakes,
+    onTopic: practiseTopic,
     onBack: () => { showSetup(); window.scrollTo(0, 0); },
     onReview: (saved) => {
       renderResults($('results'), saved.attempt, { onDone: openDashboard, doneLabel: 'Back to dashboard', ctx: reviewContext() });

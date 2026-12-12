@@ -55,12 +55,12 @@ due. Choices are tap buttons; counts and durations have −/+ and quick picks.
   different AI, which answers without seeing the key. Agreed answers count as
   checked; disagreements are saved as disputed (or replaced with one tap).
 - **Performance**: every submitted Offline or Online test is saved in
-  `database/history/`. The dashboard shows overall results, weekly progress,
-  strong and weak topics (5 answered questions needed before judging; recent
-  results count more; a bar shows the likely range of your true accuracy),
-  marks lost to negative marking, time per question, slow questions you
-  missed, mistakes due, and the history, filtered by exam and mode. Review
-  reopens a finished test and shows your record and time on each question.
+  `database/history/`. The dashboard answers three questions in plain words: how am I doing (average
+  score, answers right, tests, last test and the weekly trend), what should I
+  do next (mistakes to redo, weakest topics, negative-marking and time tips,
+  each with a Practise button), and how each topic is going (one bar per
+  topic: Strong, Getting there, Needs practice, or Not enough yet below 5
+  answers). Score by week and past tests follow; See answers reopens a test.
 
 ## Question bank
 

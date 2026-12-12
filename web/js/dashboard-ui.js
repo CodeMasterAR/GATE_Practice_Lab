@@ -1,148 +1,158 @@
-// The performance dashboard: overall results, weekly progress, topics with
-// confidence ranges, slow mistakes, mistakes due, and the test history.
-// Figures come from stats.js.
-import {
-  HALF_LIFE_DAYS, MIN_ANSWERED, REVISIT_DAYS, STRONG, WEAK, dashboard, filterRecords,
-} from './stats.js';
+// The progress dashboard, kept simple: how am I doing, what should I do
+// next, how is each topic going, and my past tests. Figures come from stats.js.
+import { MIN_ANSWERED, REVISIT_DAYS, dashboard, filterRecords } from './stats.js';
 import { formatMarks } from './engine.js';
 import { $, el } from './dom.js';
 
-const pct = (x) => (x === null || x === undefined ? '—' : `${Math.round(x * 100)}%`);
-const MODES = { offline: 'Offline', online: 'Online', mock: 'Full mock' };
+const pct = (x) => (x === null || x === undefined ? '–' : `${Math.round(x * 100)}%`);
+const MODES = { offline: 'Practice', online: 'AI questions', mock: 'Full mock' };
+const VERDICT = {
+  strong: ['Strong', 'good'],
+  average: ['Getting there', 'mid'],
+  weak: ['Needs practice', 'bad'],
+  'too little data': ['Not enough yet', 'none'],
+};
 let view = { exam: 'All', mode: 'All' };
 
 function seg(label, value, options, onChange) {
-  const row = el('div', { className: 'seg', role: 'radiogroup', 'aria-label': label },
+  return el('div', { className: 'seg seg-small', role: 'radiogroup', 'aria-label': label },
     ...options.map(([v, text]) => {
       const b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(v === value), textContent: text });
       b.addEventListener('click', () => onChange(v));
       return b;
     }));
-  return el('div', {}, el('p', { className: 'label', textContent: label }), row);
 }
 
-function duration(ms) {
-  const minutes = Math.round(ms / 60000);
-  return minutes >= 60 ? `${Math.floor(minutes / 60)} h ${minutes % 60} min` : `${minutes} min`;
-}
-
-const seconds = (ms) => (ms === null ? '—' : ms >= 60000 ? `${Math.floor(ms / 60000)} min ${Math.round((ms % 60000) / 1000)} s` : `${Math.round(ms / 1000)} s`);
-
-function topicName(catalog, topicId) {
+function topicInfo(catalog, topicId) {
   for (const s of catalog.subjects) {
     const t = s.topics.find((x) => x.id === topicId);
-    if (t) return `${s.name}: ${t.name}`;
+    if (t) return { subject: s.name, topic: t.name };
   }
-  return topicId;
+  return { subject: '', topic: topicId };
 }
 
-// A small bar: the likely range of your real accuracy, with the estimate marked.
-function range(t) {
-  if (t.low === null) return null;
-  return el('span', { className: 'range', 'aria-hidden': 'true' },
-    el('span', { style: `left: ${t.low * 100}%; right: ${100 - t.high * 100}%` }),
-    el('i', { style: `left: calc(${(t.accuracy ?? 0) * 100}% - 1px)` }));
+const tile = (value, label) => el('div', { className: 'tile' }, el('strong', { textContent: value }), el('span', { textContent: label }));
+
+function button(text, onClick, primary = false) {
+  const b = el('button', { type: 'button', className: `btn small${primary ? ' primary' : ''}`, textContent: text });
+  b.addEventListener('click', onClick);
+  return b;
 }
 
-function topicList(catalog, title, items, empty) {
-  return el('div', { className: 'topic-block' },
-    el('h3', { textContent: `${title} (${items.length})` }),
-    items.length
-      ? el('ul', {}, ...items.map((t) => el('li', {},
-        el('strong', { textContent: topicName(catalog, t.topicId) }),
-        el('br'),
-        t.answered
-          ? el('span', { className: 'muted' }, `${pct(t.accuracy)}`, range(t),
-            `likely ${pct(t.low)}–${pct(t.high)} · ${t.answered} answered${t.unanswered ? ` · ${t.unanswered} skipped` : ''} · ${seconds(t.avgTimeMs)} per question`)
-          : el('span', { className: 'muted', textContent: `nothing answered yet · ${t.unanswered} skipped` }))))
-      : el('p', { className: 'muted', textContent: empty }));
+// One plain sentence about the trend between the last two weeks with tests.
+function trendText(weekly) {
+  const done = weekly.filter((w) => w.tests);
+  if (done.length < 2) return '';
+  const [before, last] = done.slice(-2).map((w) => w.scorePercent);
+  const change = Math.round((last - before) * 100);
+  if (change > 0) return `Up ${change} points from the week before. Keep going!`;
+  if (change < 0) return `Down ${-change} points from the week before.`;
+  return 'Same as the week before.';
 }
 
-// records: valid history records. errors: names of unreadable files.
-// due, waiting: counts of mistakes due now and later.
-export function showDashboard({ catalog, records, errors = [], due = 0, waiting = 0, onBack, onReview, onMistakes }) {
+// records: valid history records. errors: unreadable files. due, waiting: mistake counts.
+// onMistakes(), onTopic(topicId), onReview(record), onBack().
+export function showDashboard({ catalog, records, errors = [], due = 0, waiting = 0, onBack, onReview, onMistakes, onTopic }) {
   const shown = filterRecords(records, view);
   const d = dashboard(shown);
-  const back = el('button', { type: 'button', className: 'btn', textContent: 'Back to home' });
-  back.addEventListener('click', onBack);
   const redraw = (change) => {
     view = { ...view, ...change };
-    showDashboard({ catalog, records, errors, due, waiting, onBack, onReview, onMistakes });
+    showDashboard({ catalog, records, errors, due, waiting, onBack, onReview, onMistakes, onTopic });
   };
 
   const head = el('section', { className: 'card' },
-    el('h1', { textContent: 'Performance' }),
-    seg('Exam', view.exam, [['All', 'All'], ['CS', 'CS'], ['DA', 'DA']], (v) => redraw({ exam: v })),
-    seg('Mode', view.mode, [['All', 'All'], ['offline', 'Offline'], ['online', 'Online'], ['mock', 'Mock']], (v) => redraw({ mode: v })),
-    errors.length ? el('p', { className: 'bank-errors', textContent: `Could not read: ${errors.join(', ')}` }) : null,
-    el('div', { className: 'action-bar' }, back));
-
-  const practise = el('button', { type: 'button', className: 'btn primary', textContent: `Practise ${due} mistake${due === 1 ? '' : 's'} now`, disabled: !due });
-  practise.addEventListener('click', onMistakes);
-  const mistakeCard = el('section', { className: 'card link-card' },
-    el('div', {},
-      el('h2', { textContent: 'Mistakes to revisit' }),
-      el('p', { className: 'muted', textContent: `${due} due now, ${waiting} coming back later. A wrong or skipped question returns after ${REVISIT_DAYS} days and leaves the list once you answer it correctly.` })),
-    practise);
+    el('div', { className: 'dash-head' },
+      el('h1', { textContent: 'Your progress' }),
+      button('Back', onBack)),
+    el('div', { className: 'dash-filters' },
+      seg('Exam', view.exam, [['All', 'All exams'], ['CS', 'CS'], ['DA', 'DA']], (v) => redraw({ exam: v })),
+      seg('Test type', view.mode, [['All', 'All tests'], ['offline', 'Practice'], ['mock', 'Mock'], ['online', 'AI']], (v) => redraw({ mode: v }))),
+    errors.length ? el('p', { className: 'bank-errors', textContent: `Could not read: ${errors.join(', ')}` }) : null);
 
   if (!shown.length) {
-    $('dashboard').replaceChildren(head, mistakeCard, el('section', { className: 'card' },
-      el('p', { textContent: records.length ? 'No tests match these filters.' : 'No submitted tests yet. Finish a test and it appears here.' })));
+    $('dashboard').replaceChildren(head, el('section', { className: 'card empty' },
+      el('h2', { textContent: records.length ? 'No tests of this kind yet' : 'No tests yet' }),
+      el('p', { className: 'muted', textContent: records.length
+        ? 'Choose "All exams" and "All tests" to see everything.'
+        : 'Finish your first test and your progress will appear here.' })));
     return;
   }
 
+  // 1. How am I doing?
   const o = d.overall;
-  const overall = el('section', { className: 'card' },
-    el('h2', { textContent: 'Overall' }),
-    el('div', { className: 'score', textContent: pct(o.scorePercent) }),
-    el('div', { className: 'stats' },
-      el('span', { textContent: `Tests: ${o.tests}` }),
-      el('span', { textContent: `Marks: ${formatMarks(o.scoreThirds)} / ${o.maxMarks}` }),
-      el('span', { textContent: `Accuracy: ${pct(o.accuracy)}` }),
-      el('span', { textContent: `Answered: ${o.answered}` }),
-      el('span', { textContent: `Time: ${duration(o.timeSpentMs)}` })),
-    el('p', { className: o.lostThirds ? 'bank-errors' : 'muted',
-      textContent: o.lostThirds
-        ? `Negative marking cost you ${formatMarks(o.lostThirds)} marks over ${o.wrongMcq} wrong MCQ answer(s). Skip an MCQ unless you can rule out at least two options.`
-        : 'No marks lost to negative marking.' }));
+  const last = d.history[0];
+  const glance = el('section', { className: 'card' },
+    el('h2', { textContent: 'How am I doing?' }),
+    el('div', { className: 'hero' },
+      tile(pct(o.scorePercent), 'average score'),
+      tile(pct(o.accuracy), 'answers right'),
+      tile(String(o.tests), o.tests === 1 ? 'test taken' : 'tests taken'),
+      tile(String(o.answered), 'questions answered')),
+    el('p', { className: 'plain', textContent: `Last test: ${formatMarks(last.scoreThirds)} out of ${last.maxMarks} on ${new Date(last.submittedAt).toLocaleDateString()}. ${trendText(d.weekly)}`.trim() }));
 
+  // 2. What should I do next? (plain, one action each)
+  const weakest = d.topics.filter((t) => t.verdict === 'weak' || t.verdict === 'average')
+    .sort((a, b) => a.accuracy - b.accuracy).slice(0, 3);
+  const tips = [];
+  if (due) {
+    tips.push(el('li', {}, el('span', { textContent: `Redo ${due} question${due === 1 ? '' : 's'} you got wrong earlier.` }), button('Practise', onMistakes, true)));
+  } else if (waiting) {
+    tips.push(el('li', {}, el('span', { textContent: `${waiting} question${waiting === 1 ? '' : 's'} you got wrong will come back in ${REVISIT_DAYS} days for another try.` })));
+  }
+  for (const t of weakest) {
+    const info = topicInfo(catalog, t.topicId);
+    tips.push(el('li', {}, el('span', { textContent: `Practise ${info.topic} (${info.subject}): ${t.correct} of ${t.answered} right so far.` }), button('Practise', () => onTopic(t.topicId))));
+  }
+  if (d.topics.length && d.topics.every((t) => t.verdict === 'too little data')) {
+    tips.push(el('li', {}, el('span', { textContent: `Answer at least ${MIN_ANSWERED} questions in a topic to see whether it is strong or needs practice.` })));
+  }
+  if (o.lostThirds) {
+    tips.push(el('li', {}, el('span', { textContent: `Wrong MCQ guesses cost you ${formatMarks(o.lostThirds)} marks. Skip an MCQ unless you can rule out two options.` })));
+  }
+  if (d.slow.length) {
+    tips.push(el('li', {}, el('span', { textContent: `${d.slow.length} question${d.slow.length === 1 ? '' : 's'} took you much longer than the exam allows, and you still missed ${d.slow.length === 1 ? 'it' : 'them'}. Move on sooner, and come back if time is left.` })));
+  }
+  if (!tips.length) tips.push(el('li', {}, el('span', { textContent: 'Nothing urgent. Take a full mock or try new topics.' })));
+  const next = el('section', { className: 'card' },
+    el('h2', { textContent: 'What should I do next?' }),
+    el('ul', { className: 'next-list' }, ...tips));
+
+  // 3. Topics: one bar each, weakest first; topics with too little data last.
+  const ordered = [...d.topics].sort((a, b) => {
+    const known = (t) => (t.verdict === 'too little data' ? 1 : 0);
+    return known(a) - known(b) || (a.accuracy ?? 0) - (b.accuracy ?? 0);
+  });
+  const topics = el('section', { className: 'card' },
+    el('h2', { textContent: 'Topics' }),
+    el('p', { className: 'muted small', textContent: `Share of answers right in each topic. A topic needs ${MIN_ANSWERED} answers before it gets a label.` }),
+    el('ul', { className: 'topic-rows' }, ...ordered.map((t) => {
+      const info = topicInfo(catalog, t.topicId);
+      const [label, tone] = VERDICT[t.verdict];
+      return el('li', {},
+        el('div', { className: 'topic-line' },
+          el('span', {}, el('strong', { textContent: info.topic }), el('span', { className: 'muted small', textContent: ` · ${info.subject}` })),
+          el('span', { className: `verdict ${tone}`, textContent: label })),
+        el('div', { className: 'bar' }, el('span', { className: tone, style: `width: ${Math.round((t.accuracy ?? 0) * 100)}%` })),
+        el('span', { className: 'muted small', textContent: t.answered ? `${t.correct} of ${t.answered} right${t.unanswered ? ` · ${t.unanswered} skipped` : ''}` : `${t.unanswered} skipped, none answered` }));
+    })));
+
+  // 4. Weekly progress.
   const weekly = el('section', { className: 'card' },
-    el('h2', { textContent: 'Weekly progress (score %)' }),
+    el('h2', { textContent: 'Score by week' }),
     el('ul', { className: 'week-list' }, ...d.weekly.map((w) => el('li', {},
       el('span', { className: 'week-label', textContent: new Date(w.start).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) }),
       el('span', { className: 'week-bar' }, el('span', { style: `width: ${Math.max(0, Math.round((w.scorePercent ?? 0) * 100))}%` })),
-      el('span', { className: 'week-value', textContent: w.tests ? `${pct(w.scorePercent)} · ${w.tests} test${w.tests > 1 ? 's' : ''}` : '—' })))));
+      el('span', { className: 'week-value', textContent: w.tests ? pct(w.scorePercent) : 'no test' })))));
 
-  const by = (verdict) => d.topics.filter((t) => t.verdict === verdict);
-  const topics = el('section', { className: 'card' },
-    el('h2', { textContent: 'Topics' }),
-    el('p', { className: 'muted', textContent: `Strong: ${pct(STRONG)} or more correct. Weak: under ${pct(WEAK)}. A topic needs ${MIN_ANSWERED} answered questions before it is judged. Recent results count more (a result ${HALF_LIFE_DAYS} days old counts half). The bar shows the likely range of your true accuracy; it narrows as you answer more.` }),
-    topicList(catalog, 'Weak', by('weak'), 'None.'),
-    topicList(catalog, 'In between', by('average'), 'None.'),
-    topicList(catalog, 'Strong', by('strong'), 'None yet.'),
-    topicList(catalog, 'Too little data', by('too little data'), 'None.'));
-
-  const slow = el('section', { className: 'card' },
-    el('h2', { textContent: 'Slow and not correct' }),
-    el('p', { className: 'muted', textContent: 'Questions where you spent over 1.5 times the GATE pace (1.8 minutes per mark) and still missed them.' }),
-    d.slow.length
-      ? el('ul', { className: 'problems' }, ...d.slow.map((s) => el('li', {},
-        `${topicName(catalog, s.topicId)}: ${seconds(s.timeMs)} (pace ${seconds(s.expectedMs)}), ${s.outcome}. `,
-        el('span', { className: 'tag', textContent: s.prompt.replace(/\s+/g, ' ').slice(0, 110) }))))
-      : el('p', { className: 'muted', textContent: 'None. Good pacing.' }));
-
+  // 5. Past tests.
   const history = el('section', { className: 'card' },
-    el('h2', { textContent: 'History' }),
-    el('ul', { className: 'history-list' }, ...d.history.map((r) => {
-      const open = el('button', { type: 'button', className: 'btn small', textContent: 'Review' });
-      open.addEventListener('click', () => onReview(r));
-      return el('li', {},
-        el('div', {},
-          el('strong', { textContent: `${formatMarks(r.scoreThirds)} / ${r.maxMarks}` }),
-          ` · ${MODES[r.mode] ?? r.mode} · ${r.exam} · ${r.questionCount} questions · accuracy ${pct(r.accuracy)}`,
-          el('span', { className: 'tag', textContent: `${new Date(r.submittedAt).toLocaleString()}${r.filterText ? ` · ${r.filterText}` : ''}` })),
-        r.attempt ? open : null);
-    })));
+    el('h2', { textContent: 'Past tests' }),
+    el('ul', { className: 'history-list' }, ...d.history.map((r) => el('li', {},
+      el('div', {},
+        el('strong', { textContent: `${formatMarks(r.scoreThirds)} / ${r.maxMarks}` }),
+        el('span', { className: 'muted', textContent: ` · ${MODES[r.mode] ?? r.mode} · ${r.questionCount} questions` }),
+        el('span', { className: 'tag', textContent: new Date(r.submittedAt).toLocaleString() })),
+      r.attempt ? button('See answers', () => onReview(r)) : null))));
 
-  $('dashboard').replaceChildren(head, overall, mistakeCard, topics, slow, weekly, history);
+  $('dashboard').replaceChildren(head, glance, next, topics, weekly, history);
 }

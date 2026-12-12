@@ -1,13 +1,56 @@
 # Next
 
 ## Checkpoint (2026-12-11)
-- Code: committed on `main` (3 commits; the first two were reworded on
-  2026-12-11, so pushing needs `git push --force-with-lease`). Tests pass (23).
+- Code: committed and pushed on `main` (4 commits). Tests pass (23).
   Browser checks are still to do.
-- Database (not in Git): one batch, `database/bank/2026-12-11-abhyas-quantitative-aptitude.json`
-  (251 of 260 questions). Figures are in `database/diagrams/abhyas-qa/`.
-  `database/imports/General_Aptitude/review-notes.md` lists two open items:
-  Q252–260 still need their charts, and 11 questions are flagged.
+- Database (not in Git): 2233 book questions (2238 with the AI set), all loading.
+  (The diagram files vanished for a while on 2026-12-11: deleting them in the
+  phone gallery deleted the real files. An empty `database/.nomedia` now hides
+  them from gallery apps. Keep it there.)
+  - Abhyas Quantitative Aptitude: `bank/2026-12-11-abhyas-quantitative-aptitude.json`
+    (251 of 260), figures `diagrams/abhyas-qa/`. `imports/General_Aptitude/review-notes.md`:
+    Q252–260 still need their charts, and 11 questions are flagged.
+    Wrong book keys 23, 62, 155, 172 now store the worked answer.
+  - Abhyas Analytical Aptitude: `bank/2026-12-11-abhyas-analytical-aptitude.json`
+    (139 of 140), figures `diagrams/abhyas-aa/` (webp crops of the scan).
+    `imports/abhyas-aa/review-notes.md`: wrong book keys 21, 25, 50, 51, 103
+    store the worked answer; Q114–118 setting reconstructed; 9 carry a `source.note`.
+  - Abhyas Linear Algebra (Engineering Mathematics): `bank/2026-12-11-abhyas-linear-algebra.json`
+    (153 of 153; no figures). `imports/abhyas-la/review-notes.md`: wrong keys
+    109, 126, 139, 140 corrected; texts of 5, 7, 16 fixed; 5 topics marked DA only.
+  - Abhyas Spatial Aptitude: `bank/2026-12-11-abhyas-spatial-aptitude.json`
+    (19 of 22), figures `diagrams/abhyas-sa/`. `imports/abhyas-sa/review-notes.md`:
+    Q6 and Q16 have no printed figure, Q11 repeats Analytical Q43.
+  - Abhyas Basic Calculus (Engineering Mathematics): `bank/2026-12-11-abhyas-basic-calculus.json`
+    (172 of 172), figure `diagrams/abhyas-bc/q164.webp`. `imports/abhyas-bc/review-notes.md`:
+    wrong keys 27, 64, 71, 106, 118, 123, 158 corrected; 9 carry a `source.note`.
+  - Abhyas Probability and Statistics: `bank/2026-12-11-abhyas-probability-statistics.json`
+    (176 of 177; Q166 cut off in the scan). `imports/abhyas-ps/review-notes.md`: the key
+    prints (a) as (d) up to Q111, 22 answers corrected; Q161–177 DA only.
+  - Abhyas C Programming (6 chapters): `bank/2026-12-11-abhyas-c-programming.json`
+    (219 of 220; ids `abhyas-cp-c<chapter>-qNNN`, CS only). `imports/abhyas-cp/review-notes.md`:
+    Ch 2 Q8 (a repeat) left out, 9 garbled questions rebuilt, 9 wrong keys corrected,
+    37 carry a `source.note`.
+  - Abhyas Data Structure (5 chapters): `bank/2026-12-11-abhyas-data-structure.json`
+    (225; ids `abhyas-ds-c<chapter>-qNNN`, CS only), figures in `diagrams/abhyas-ds/`.
+    `imports/abhyas-ds/review-notes.md`: the Arrays key is missing from the PDF (worked
+    answers), Tree Q100 is missing, 9 wrong keys corrected, 37 carry a `source.note`.
+  - Abhyas Algorithms (5 chapters): `bank/2026-12-11-abhyas-algorithms.json`
+    (301; ids `abhyas-algo-c<chapter>-qNNN`; chapters 1, 2, 5 CS+DA, Greedy and DP CS
+    only), 32 figures in `diagrams/abhyas-algo/`. `imports/abhyas-algo/review-notes.md`:
+    3 duplicates and 3 questions missing from the PDF left out, 14 wrong keys corrected,
+    59 carry a `source.note`.
+  - Abhyas Operating System (4 chapters): `bank/2026-12-11-abhyas-operating-system.json`
+    (322; ids `abhyas-os-c<chapter>-qNNN`, CS only; topic set per question where a
+    chapter strays), 3 figures in `diagrams/abhyas-os/`. `imports/abhyas-os/review-notes.md`:
+    nothing left out, 11 wrong keys corrected, 23 carry a `source.note`.
+  - Abhyas Digital Logic (5 chapters): `bank/2026-12-11-abhyas-digital-logic.json`
+    (256; ids `abhyas-dl-c<chapter>-qNNN`, CS only), 80 figures in `diagrams/abhyas-dl/`.
+    `imports/abhyas-dl/review-notes.md`: 6 duplicates left out, 13 wrong keys corrected,
+    40 carry a `source.note`; Ch5 Q19, Q20, Q58, Q68 follow the key (figures unclear).
+- Quantitative Aptitude count: all 251 load; the app showed 241 because "Not seen yet"
+  hides the 10 questions of the 2026-12-11 test. Only Q252–260 (charts) are missing.
+- Catalog: "Snatial Antitude" renamed to "Spatial Aptitude" (id `ga-spatial` unchanged).
 - Cleanup (2026-12-11, approved): deleted `database/imports/General_Aptitude/old/`,
   `database/diagrams/ga-all-b3/`, `source/tests/fixtures/`, and
   `patches/phase-1.patch` and `phase-2a.patch`. All database JSON was
@@ -68,7 +111,9 @@ D. Questions to use → Mistakes due: after a test, wrong answers show up here 2
 E. Online: complete a set. Step 3 shows the cross-check prompt. Paste the second
    AI's reply: you see agree and disagree lines. "Replace the questions that
    disagree" asks for new ones.
-F. Dashboard: the confidence bars, "Negative marking cost you…", and the slow list.
+F. Dashboard (simplified): "How am I doing?" tiles, "What should I do next?"
+   with Practise buttons (a topic's Practise opens New test with that topic
+   chosen), one bar per topic, score by week, past tests with See answers.
 G. Options are shown as letter circles (square for MSQ); the NAT box is large.
 
 ## Checks for you (browser, http://127.0.0.1:8000)

@@ -358,8 +358,29 @@ dialog::backdrop { background: #000b; }
 .week-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--brand), var(--accent)); }
 .week-value { text-align: right; color: var(--muted); }
 .history-list li { display: flex; justify-content: space-between; gap: .6rem; align-items: center; padding: .55rem 0; border-bottom: 1px solid var(--line); }
-.topic-block ul { padding-left: 1.1rem; margin: .3rem 0; }
-.topic-block li { margin: .25rem 0; }
-.range { display: inline-block; position: relative; width: 90px; height: 8px; margin: 0 .4rem; vertical-align: middle; border-radius: 4px; background: var(--panel-2); }
-.range span { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--brand); opacity: .7; }
-.range i { position: absolute; top: -3px; width: 3px; height: 14px; background: var(--accent); border-radius: 2px; }
+
+/* ---------- simple dashboard ---------- */
+.dash-head { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+.dash-head h1 { margin: 0; }
+.dash-filters { display: grid; gap: .5rem; margin-top: .8rem; }
+.seg-small button { min-height: 38px; font-size: .9rem; }
+.small { font-size: .85rem; }
+.plain { margin: .2rem 0 0; }
+.empty { text-align: center; padding: 2rem 1rem; }
+.next-list { list-style: none; padding: 0; margin: .4rem 0 0; display: grid; gap: .5rem; }
+.next-list li {
+  display: flex; flex-wrap: wrap; gap: .5rem .8rem; align-items: center; justify-content: space-between;
+  padding: .65rem .8rem; border-radius: 12px; background: var(--panel-2);
+}
+.next-list li > span { flex: 1 1 14rem; }
+.topic-rows { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .8rem; }
+.topic-line { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+.verdict { font-size: .78rem; font-weight: 700; padding: .05rem .55rem; border-radius: 99px; background: var(--panel-2); color: var(--muted); }
+.verdict.good { color: var(--good); background: var(--good-soft); }
+.verdict.mid { color: var(--accent); background: var(--accent-soft); }
+.verdict.bad { color: var(--bad-text); background: var(--bad-soft); }
+.bar { height: 10px; margin: .3rem 0 .15rem; border-radius: 99px; background: var(--panel-2); overflow: hidden; }
+.bar span { display: block; height: 100%; border-radius: 99px; background: var(--muted); }
+.bar span.good { background: var(--good); }
+.bar span.mid { background: var(--accent); }
+.bar span.bad { background: var(--bad); }

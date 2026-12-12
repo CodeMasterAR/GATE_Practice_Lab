@@ -30,7 +30,7 @@
         {"id": "ga-analytical.cube-dice", "name": "Cubes and Dices"},
         {"id": "ga-analytical.venn-diagram", "name": "Venn Diagrams"}
       ]},
-    {"id": "ga-spatial", "name": "Snatial Antitude", "group": "General Aptitude", "exams": ["CS", "DA"],
+    {"id": "ga-spatial", "name": "Spatial Aptitude", "group": "General Aptitude", "exams": ["CS", "DA"],
       "topics": [
         {"id": "ga-spatial.image-formation", "name": "Formation of Images"},
         {"id": "ga-spatial.paper-folding", "name": "Paper Folding and Cutting"}
